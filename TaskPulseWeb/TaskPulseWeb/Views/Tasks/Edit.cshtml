@@ -1,0 +1,86 @@
+﻿@model TaskPulseWeb.Models.TaskItem
+
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+<h2>Edit Task #@Model.TaskID</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-7">
+        <form asp-action="Edit" asp-route-id="@Model.TaskID" method="post">
+            <input type="hidden" asp-for="TaskID" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" maxlength="150" required />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="TaskType" class="form-label">Type</label>
+                    <select asp-for="TaskType" class="form-select" required>
+                        <option value="Feature">Feature</option>
+                        <option value="Bug">Bug</option>
+                        <option value="Improvement">Improvement</option>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Priority" class="form-label"></label>
+                    <select asp-for="Priority" class="form-select" required>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Status" class="form-label"></label>
+                    <select asp-for="Status" class="form-select" required>
+                        <option value="To Do">To Do</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Done">Done</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="AssignedTo" class="form-label">Assigned To</label>
+                    <select asp-for="AssignedTo" asp-items="ViewBag.Users" class="form-select">
+                        <option value="">-- Unassigned --</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="SprintID" class="form-label">Sprint</label>
+                    <select asp-for="SprintID" asp-items="ViewBag.Sprints" class="form-select">
+                        <option value="">-- No Sprint --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="EstimatedHours" class="form-label">Estimated Hours</label>
+                    <input asp-for="EstimatedHours" type="number" step="0.01" min="0" max="999.99" class="form-control" required />
+                    <span asp-validation-for="EstimatedHours" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="ActualHours" class="form-label">Actual Hours</label>
+                    <input asp-for="ActualHours" type="number" step="0.01" min="0" max="999.99" class="form-control" />
+                    <span asp-validation-for="ActualHours" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="DueDate" class="form-label">Due Date</label>
+                    <input asp-for="DueDate" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" required />
+                    <span asp-validation-for="DueDate" class="text-danger"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
+        </form>
+    </div>
+</div>

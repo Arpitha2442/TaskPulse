@@ -1,0 +1,51 @@
+﻿@model IEnumerable<TaskPulseWeb.Models.TaskItem>
+
+@{
+    ViewData["Title"] = "TaskPulse Tasks";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>TaskPulse — All Tasks (@Model.Count())</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Add New Task</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Type</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Assigned To</th>
+                <th>Sprint</th>
+                <th>Est. Hrs</th>
+                <th>Actual Hrs</th>
+                <th>Due Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.TaskID</td>
+                    <td>@item.Title</td>
+                    <td>@item.TaskType</td>
+                    <td>@item.Priority</td>
+                    <td>@item.Status</td>
+                    <td>@(item.AssignedUser?.FullName ?? "Unassigned")</td>
+                    <td>@(item.Sprint?.SprintName ?? "None")</td>
+                    <td>@item.EstimatedHours</td>
+                    <td>@(item.ActualHours ?? 0)</td>
+                    <td>@item.DueDate.ToString("yyyy-MM-dd")</td>
+                    <td class="text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@item.TaskID" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.TaskID" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

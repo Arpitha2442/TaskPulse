@@ -1,0 +1,10 @@
+# Visual Studio / .NET build artifacts
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Office temporary lock files
+~$*.xlsx
+~$*.docx
